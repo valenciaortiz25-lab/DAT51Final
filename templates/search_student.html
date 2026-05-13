@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+<h1>Search Student</h1>
+
+<form method="POST">
+
+    <input type="text"
+           name="keyword"
+           placeholder="Enter student name">
+
+    <button type="submit">Search</button>
+
+</form>
+
+<table>
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Subject</th>
+        <th>Grade</th>
+    </tr>
+
+    {% for student in students %}
+    <tr>
+        <td>{{ student.id }}</td>
+        <td>{{ student.student_name }}</td>
+        <td>{{ student.subject }}</td>
+        <td>{{ student.grade }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<a href="/">Home</a>
+
+</div>
+
+</body>
+</html>
